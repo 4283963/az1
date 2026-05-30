@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package audiomixer;
+
+enum AudioType {
+  BACKGROUND = 0;
+  VOCAL = 1;
+  EFFECT = 2;
+}
+
+enum OutputFormat {
+  MP3 = 0;
+  MP4 = 1;
+}
+
+enum VideoStyle {
+  AURORA = 0;
+  WAVEFORM = 1;
+  PARTICLES = 2;
+  GRADIENT = 3;
+}
+
+message AudioTrack {
+  string id = 1;
+  AudioType type = 2;
+  string file_path = 3;
+  double start_timestamp = 4;
+  double duration = 5;
+  double volume = 6;
+  optional double fade_in = 7;
+  optional double fade_out = 8;
+}
+
+message SubtitleItem {
+  string id = 1;
+  string text = 2;
+  double start_time = 3;
+  double end_time = 4;
+  optional string font_color = 5;
+  optional int32 font_size = 6;
+  optional string align = 7;
+}
+
+message VideoConfig {
+  OutputFormat format = 1;
+  int32 width = 2;
+  int32 height = 3;
+  int32 fps = 4;
+  VideoStyle style = 5;
+  optional string background_color = 6;
+  optional string cover_image = 7;
+}
+
+message MixRequest {
+  string project_id = 1;
+  repeated AudioTrack tracks = 2;
+  double total_duration = 3;
+  int32 sample_rate = 4;
+  int32 bitrate = 5;
+  OutputFormat output_format = 6;
+  repeated SubtitleItem subtitles = 7;
+  optional VideoConfig video_config = 8;
+}
+
+message MixResponse {
+  string status = 1;
+  string output_path = 2;
+  string download_url = 3;
+  double process_duration = 4;
+  string error_message = 5;
+  string output_format = 6;
+}
+
+service AudioMixerService {
+  rpc MixAudio(MixRequest) returns (MixResponse);
+}
